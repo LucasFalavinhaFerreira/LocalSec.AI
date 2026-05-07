@@ -1,0 +1,25 @@
+{
+  "UAC_ENABLED": {
+    "controle": "User Account Control (UAC)",
+    "nivel": "L1",
+    "descricao": "UAC deve estar habilitado",
+    "impacto": "Permite execução de código com privilégios elevados sem consentimento.",
+    "recomendacao": "Habilitar EnableLUA = 1"
+  },
+
+  "FIREWALL_ENABLED": {
+    "controle": "Windows Firewall",
+    "nivel": "L1",
+    "descricao": "Firewall deve estar ativo",
+    "impacto": "Sistema exposto a ataques de rede.",
+    "recomendacao": "Habilitar firewall em todos os perfis"
+  },
+
+  "BITLOCKER_ENABLED": {
+    "controle": "BitLocker",
+    "nivel": "L2",
+    "descricao": "Criptografia de disco",
+    "impacto": "Risco de vazamento de dados.",
+    "recomendacao": "Habilitar BitLocker"
+  }
+}

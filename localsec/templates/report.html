@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Relatório de Segurança</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .fail { color: red; }
+        .pass { color: green; }
+        .card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Relatório de Hardening</h1>
+
+{% for item in findings %}
+<div class="card">
+    <h2>{{ item.controle }}</h2>
+    <p><strong>Nível:</strong> {{ item.nivel }}</p>
+    <p class="{{ 'fail' if item.status == 'FAIL' else 'pass' }}">
+        <strong>Status:</strong> {{ item.status }}
+    </p>
+
+    {% if item.status == 'FAIL' %}
+        <p><strong>Impacto:</strong> {{ item.impacto }}</p>
+        <p><strong>Justificativa:</strong> {{ item.justificativa }}</p>
+        <p><strong>Recomendação:</strong> {{ item.recomendacao }}</p>
+    {% endif %}
+</div>
+{% endfor %}
+
+</body>
+</html>
